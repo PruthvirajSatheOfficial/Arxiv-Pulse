@@ -1,10 +1,10 @@
 CREATE TABLE IF NOT EXISTS papers (
-    arxiv_id SERIAL PRIMARY KEY,
+    arxiv_id TEXT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     abstract TEXT NOT NULL,
-    publicated_at DATE,
+    published_at DATE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     pdf_url VARCHAR(255) NOT NULL,
     authors TEXT NOT NULL,
     primary_category TEXT NOT NULL,
@@ -15,12 +15,12 @@ CREATE TABLE IF NOT EXISTS papers (
 );
 
 CREATE INDEX idx_papers_search ON papers USING GIN (search_vector);
-CREATE INDEX idx_papers_publicated ON papers(publicated_at DESC);
+CREATE INDEX idx_papers_published ON papers(published_at DESC);
 
 create table if not exists ingest_runs (
     id SERIAL PRIMARY KEY,
     category VARCHAR(255) NOT NULL,
-    starrted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     finished_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(50) NOT NULL default 'running'
         check (status in ('running', 'completed', 'failed')),
