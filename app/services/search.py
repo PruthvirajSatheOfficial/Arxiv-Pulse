@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 import hashlib
 import math
 import re
@@ -194,7 +193,7 @@ def answer_rag(
     top_k: int = 5,
     category: str | None = None,
 ) -> dict[str, Any]:
-    # Ensure embeddings exist for available papers
+
     index_unembedded_papers(db)
     contexts = search_papers(db, query=question, limit=top_k, category=category)
 
@@ -241,7 +240,6 @@ def answer_rag(
         response.raise_for_status()
         answer_text = response.json()["choices"][0]["message"]["content"]
     else:
-        # Extractive grounded synthesis when no external LLM API key is configured
         highlights = [
             f"- **[{c['arxiv_id']}] {c['title']}**: {c['abstract'][:260].rstrip()}..."
             for c in contexts
