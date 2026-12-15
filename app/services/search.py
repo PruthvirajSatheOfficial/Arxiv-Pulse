@@ -1,8 +1,6 @@
 import math
-
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
 from app.services import llm
 
 
@@ -31,7 +29,7 @@ def index_unembedded_papers(db: Session, limit: int = 500) -> dict:
 
 
 def search_papers(db: Session, query: str, limit: int = 10, category: str | None = None) -> list[dict]:
-    # Cosine similarity runs in Python over the newest 5000 papers; use pgvector beyond that.
+    
     rows = db.execute(text("""
         SELECT p.arxiv_id, p.title, p.abstract, p.published_at, p.pdf_url, p.authors,
                p.primary_category, e.embedding,
@@ -58,8 +56,11 @@ def search_papers(db: Session, query: str, limit: int = 10, category: str | None
 def answer_rag(db: Session, question: str, top_k: int = 5, category: str | None = None) -> dict:
     index_unembedded_papers(db)
     papers = search_papers(db, question, top_k, category)
-    if not papers:
-        return {"question": question, "answer": "No matching papers found.", "citations": []}
+    question = question.strip()
+    top_k = max(1, min(top_k, 20))
+
+    if not question:
+        return {"question": question,"answer": "Please provide a non-empty question.","citations": [],}
     context = "\n\n".join(f"[{p['arxiv_id']}] {p['title']}\n{p['abstract']}" for p in papers)
     answer = llm.generate(question, context) or "\n".join(
         f"[{p['arxiv_id']}] {p['title']}: {p['abstract'][:250]}..." for p in papers)
