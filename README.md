@@ -1,5 +1,6 @@
 
 # ArXiv Pulse
+[![SentinelGTM CI](https://github.com/PruthvirajSatheOfficial/sentinel-gtm/actions/workflows/ci.yml/badge.svg)](https://github.com/PruthvirajSatheOfficial/sentinel-gtm/actions/workflows/ci.yml)
 
 **An AI-powered research paper discovery and semantic search engine for arXiv.**
 
